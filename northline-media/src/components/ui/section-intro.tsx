@@ -12,7 +12,7 @@ export function SectionIntro({ title, children, className, id }: { title: string
 
 export function PageHeader({ title, children, actions }: { title: string; children?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="shell pt-14 pb-12 sm:pt-24 sm:pb-16">
+    <header className="shell pt-12 pb-12 sm:pt-20 sm:pb-14">
       <h1 className="max-w-5xl text-title">{title}</h1>
       {children && <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{children}</p>}
       {actions && <div className="mt-9 flex flex-wrap gap-3">{actions}</div>}

@@ -20,6 +20,6 @@ export function pageMetadata({ title, description, path, absoluteTitle, index = 
     alternates: { canonical: path },
     openGraph: { type: "website", siteName: site.name, locale: "en_US", title: fullTitle, description, url: path, images },
     twitter: { card: "summary_large_image", title: fullTitle, description, images },
-    robots: index ? undefined : { index: false, follow: true },
+    ...(index ? {} : { robots: { index: false, follow: true } }),
   };
 }

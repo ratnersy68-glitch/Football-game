@@ -9,13 +9,13 @@
   --color-white: #ffffff;
   --color-ink: #080808;
   --color-panel: #111111;
-  --color-raised: #1a1a1c;
-  --color-line: #27272a;
-  --color-line-strong: #71717a;
+  --color-raised: #171717;
+  --color-line: #2a2a2a;
+  --color-line-strong: #757575;
   --color-accent: #0085ff;
   --color-accent-hover: #3d9fff;
   --color-text: #ffffff;
-  --color-muted: #a1a1aa;
+  --color-muted: #b4b4b4;
   --color-danger: #ff8a80;
 
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
@@ -25,10 +25,10 @@
   --radius-sm: 3px;
   --radius-md: 6px;
 
-  --text-hero: clamp(2.35rem, 7vw, 6.25rem);
-  --text-hero--line-height: 0.98;
+  --text-hero: clamp(2.35rem, 4.55vw, 4.25rem);
+  --text-hero--line-height: 1.02;
   --text-hero--letter-spacing: -0.035em;
-  --text-title: clamp(2.1rem, 5vw, 4.25rem);
+  --text-title: clamp(2.05rem, 4.6vw, 3.9rem);
   --text-title--line-height: 1.02;
   --text-title--letter-spacing: -0.03em;
   --text-heading: clamp(1.7rem, 3.3vw, 2.75rem);
@@ -41,7 +41,7 @@
     background: var(--color-ink);
     color: var(--color-text);
     color-scheme: dark;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2 {
@@ -66,7 +66,7 @@
 }
 
 @utility section {
-  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  padding-block: clamp(4rem, 7.5vw, 7rem);
 }
 
 /* The blue corner from the logo, used as a card marker. */
@@ -78,6 +78,31 @@
   height: 3.6rem;
   background: var(--color-accent);
   clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+/* FAQ answers open smoothly where the browser supports it. */
+@supports selector(::details-content) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.28s ease, content-visibility 0.28s allow-discrete;
+  }
+  details[open]::details-content { height: auto; }
+}
+
+/* Section entrances follow the scroll position. Browsers without support show content as is. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .enter {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes enter {
+  from { opacity: 0.2; transform: translateY(1.75rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

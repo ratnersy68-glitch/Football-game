@@ -11,13 +11,14 @@ import { useLeadSubmit } from "./use-lead-submit";
 export function ContactForm() {
   const [values, setValues] = useState<ContactLead>({ type: "contact", name: "", email: "", message: "" });
   const [errors, setErrors] = useState<FieldErrors>({});
-  const { status, submit, companyFax, setCompanyFax } = useLeadSubmit();
+  const { status, submit, onStart, reportInvalid, companyFax, setCompanyFax } = useLeadSubmit("contact");
   const sentHeading = useRef<HTMLHeadingElement>(null);
   const lead: ContactLead = { type: "contact", name: values.name.trim(), email: values.email.trim(), message: values.message.trim() };
 
   useEffect(() => { if (status === "sent") sentHeading.current?.focus(); }, [status]);
 
   const set = (key: "name" | "email" | "message") => (event: { target: { value: string } }) => {
+    onStart();
     setValues((current) => ({ ...current, [key]: event.target.value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
   };
@@ -29,7 +30,8 @@ export function ContactForm() {
   };
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    if (status === "submitting" || reveal(validateLead(lead))) return;
+    if (status === "submitting") return;
+    if (reveal(validateLead(lead))) return reportInvalid();
     const serverErrors = await submit(lead);
     if (serverErrors) reveal(serverErrors);
   }

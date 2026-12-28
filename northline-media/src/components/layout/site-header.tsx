@@ -43,11 +43,11 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink">
-      <div className="shell flex h-18 items-center justify-between gap-6">
+      <div className="shell flex h-16 items-center justify-between gap-6">
         <Link href="/" onClick={close} aria-label={`${site.name}, home`} className="shrink-0 rounded-sm">
           <Logo className="h-7 sm:h-8" />
         </Link>
@@ -61,14 +61,14 @@ export function SiteHeader() {
               className={cn(
                 "relative rounded-sm px-3.5 py-2.5 text-[0.9375rem] transition-colors hover:text-text",
                 isCurrent(item.href)
-                  ? "text-text after:absolute after:inset-x-3.5 after:-bottom-[0.95rem] after:h-0.5 after:bg-accent"
+                  ? "text-text after:absolute after:inset-x-3.5 after:-bottom-[0.7rem] after:h-0.5 after:bg-accent"
                   : "text-muted",
               )}
             >
               {item.label}
             </Link>
           ))}
-          <ButtonLink href={auditCta.href} size="md" className="ml-4">{auditCta.label}</ButtonLink>
+          <ButtonLink href={auditCta.href} size="md" className="ml-4">{auditCta.navLabel}</ButtonLink>
         </nav>
 
         <button
@@ -89,11 +89,11 @@ export function SiteHeader() {
           <m.nav
             id="mobile-menu"
             aria-label="Main"
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-ink lg:hidden"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-ink lg:hidden"
           >
             <div className="shell flex min-h-full flex-col pt-4 pb-8">
               {mainNav.map((item) => (
@@ -108,6 +108,7 @@ export function SiteHeader() {
                 </Link>
               ))}
               <ButtonLink href={auditCta.href} onClick={close} className="mt-8 w-full">{auditCta.label}</ButtonLink>
+              <p className="mt-3 text-center text-muted">100% free. No obligation.</p>
             </div>
           </m.nav>
         )}

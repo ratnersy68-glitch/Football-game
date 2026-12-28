@@ -47,6 +47,11 @@ describe("POST /api/lead", () => {
     vi.stubEnv("LEAD_WEBHOOK_URL", "https://hooks.example.com");
     expect(await send(body)).toEqual([200, "sent"]);
   });
+  it("accepts an audit request without a website", async () => {
+    useResend();
+    vi.stubGlobal("fetch", async () => new Response("{}", { status: 200 }));
+    expect(await send({ type: "audit", name: "Sam", business: "Carter Roofing", email: "sam@example.com", website: "", elapsedMs: 9000 })).toEqual([200, "sent"]);
+  });
   it("stops spam openly", async () => {
     expect(await send({ ...body, companyFax: "x" })).toEqual([422, "spam_check"]);
     expect(await send({ ...body, elapsedMs: 10 })).toEqual([422, "spam_check"]);
@@ -84,6 +89,18 @@ describe("POST /api/audit", () => {
     expect(data.mode).toBe("live");
     expect(data.categories.map((c: { id: string; score: number }) => [c.id, c.score])).toEqual([["performance", 42], ["seo", 100]]);
     expect(data.improvements).toEqual([{ title: "Reduce JavaScript", detail: "Est savings of 90 KiB" }]);
+  });
+  it("passes on Google's rate limit", async () => {
+    vi.stubEnv("PAGESPEED_API_KEY", "key");
+    vi.stubGlobal("fetch", async () => new Response("", { status: 429 }));
+    expect((await run("example.com")).status).toBe(429);
+  });
+  it("only ever contacts Google", async () => {
+    vi.stubEnv("PAGESPEED_API_KEY", "key");
+    const fetchMock = vi.fn<(url: URL) => Promise<Response>>(async () => new Response("", { status: 429 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await run("example.com");
+    expect(fetchMock.mock.calls.map(([url]) => url.origin)).toEqual(["https://www.googleapis.com"]);
   });
   it("never swaps in sample numbers when a live scan fails", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});

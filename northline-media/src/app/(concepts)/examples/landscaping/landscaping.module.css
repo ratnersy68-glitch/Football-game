@@ -1,0 +1,70 @@
+@font-face { font-family: "Young Serif"; src: url("../../../../fonts/concepts/young-serif-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../../../../fonts/concepts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+.site { color-scheme: light; background: #e4ecd6; color: #1c2a1e; font: 1.0625rem/1.6 "Figtree", sans-serif; }
+.site h1, .site h2, .logo, .work dt { font-family: "Young Serif", serif; font-weight: 400; letter-spacing: -0.015em; text-wrap: balance; }
+.site :focus-visible { outline: 3px solid #1c2a1e; outline-offset: 3px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem clamp(1.1rem, 4vw, 3.5rem); }
+.logo { font-size: 1.5rem; }
+.top nav { display: flex; align-items: center; gap: clamp(0.9rem, 2.5vw, 2.2rem); }
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.call { font-weight: 700; }
+
+.hero {
+  --ground: #d3dfbb; --lawn: #86b25b; --lawn-alt: #95bf69; --bed: #6b5a3e; --stone: #efe9da; --water: #7fc0cf; --paver: #dcb79a; --paver-alt: #c99c7c;
+  --grout: #b98a69; --roof: #7c3b2a; --roof-line: #9c5440; --shade: #5d7f3f; --tree-a: #3f7a43; --tree-b: #5a9150; --tree-c: #2f6640; --tree-light: #9acb75;
+  --flower-0: #f3c4d3; --flower-1: #fff3d6; --flower-2: #c75d86;
+  position: relative; overflow: hidden; min-height: min(46rem, 88svh); display: grid; grid-template-columns: minmax(20rem, 0.72fr) 1fr; align-items: end; background: var(--ground); transition: background-color 0.6s;
+}
+.hero[data-season="spring"] { --ground: #dbe6bf; --lawn: #9ccc5e; --lawn-alt: #aad76f; --shade: #7ba04e; --tree-a: #f0b4c8; --tree-b: #8cc063; --tree-c: #e695b1; --tree-light: #fde3ea; --flower-0: #ffd84d; --flower-1: #fff; --flower-2: #b47be0; }
+.hero[data-season="fall"] { --ground: #e6d9b4; --lawn: #a3a85a; --lawn-alt: #b0b566; --shade: #9a8a4c; --tree-a: #d4682a; --tree-b: #e2a02f; --tree-c: #a93f26; --tree-light: #f6cd6a; --flower-0: #a33a52; --flower-1: #e88d3a; --flower-2: #f2c14e; --water: #86aeb6; }
+.hero[data-season="winter"] { --ground: #e6ecee; --lawn: #f7fafb; --lawn-alt: #eef3f5; --bed: #a7a295; --shade: #c3ced3; --tree-a: #4a6a5b; --tree-b: #b4bfc0; --tree-c: #3c5a4d; --tree-light: #fff; --flower-0: #fff; --flower-1: #c23b3b; --flower-2: #dfe7ea; --water: #bcd9e4; --paver: #e3dcd6; --paver-alt: #d4cbc4; --grout: #c2b8b0; }
+.plan { position: absolute; inset: 0 0 0 auto; width: 74%; height: 100%; }
+.plan :global(*) { transition: fill 0.6s, stroke 0.6s; }
+.intro { position: relative; align-self: center; margin: 2rem 0 9rem clamp(1.1rem, 4vw, 3.5rem); padding: clamp(1.5rem, 3vw, 2.75rem); background: #e4ecd6; }
+.intro h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1; }
+.intro p { margin: 1.1rem 0 1.6rem; font-size: 1.2rem; max-width: 24ch; }
+.button { display: inline-flex; align-items: center; min-height: 3.1rem; padding: 0 1.5rem; background: #7c3b2a; color: #fff; font-weight: 700; transition: background-color 0.2s; }
+.button:hover { background: #5f2a1d; }
+.seasons { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: stretch; background: #1c2a1e; color: #f2f6e9; }
+.seasonButtons { display: flex; }
+.seasonButtons button { min-height: 4.5rem; padding: 0 clamp(0.9rem, 2vw, 1.9rem); font: 400 1.2rem "Young Serif", serif; color: #c9d6bd; transition: background-color 0.2s, color 0.2s; }
+.seasonButtons button:hover { color: #fff; }
+.seasonButtons button[aria-pressed="true"] { background: #e4ecd6; color: #1c2a1e; }
+.seasons :focus-visible { outline-color: #f3c4d3; outline-offset: -5px; }
+.seasonJobs { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.8rem; padding: 0.9rem clamp(1.1rem, 3vw, 2.5rem); }
+.seasonJobs ul { display: flex; flex-wrap: wrap; gap: 0.1rem 1.8rem; }
+
+.work { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 8vw, 7rem) clamp(1.1rem, 4vw, 3.5rem); }
+.work h2, .visit h2, .quote h2 { font-size: clamp(2rem, 3.8vw, 3.3rem); line-height: 1.08; }
+.work dl > div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0.3rem 2rem; padding: 1.5rem 0; border-top: 1px solid #1c2a1e; }
+.work dt { font-size: 1.6rem; line-height: 1.2; }
+.visit { background: #f3c4d3; padding: clamp(4rem, 8vw, 6.5rem) clamp(1.1rem, 4vw, 3.5rem); }
+.visit h2 { max-width: 16ch; }
+.visit ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 2.8rem; font-size: 1.15rem; }
+.visit strong { display: block; font: 400 1.5rem/1.3 "Young Serif", serif; }
+.quote { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 8vw, 7rem) clamp(1.1rem, 4vw, 3.5rem); background: #2c4a30; color: #f2f6e9; }
+.quote p { margin: 1rem 0; font-size: 1.15rem; }
+.quote a { display: inline-block; padding: 0.5rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
+.quote :focus-visible { outline-color: #f3c4d3; }
+.form { display: grid; }
+.form label { font-weight: 600; margin-bottom: 0.35rem; }
+.form input, .form select { min-height: 3.1rem; margin-bottom: 1.1rem; padding: 0 0.9rem; background: #fff; color: #1c2a1e; border: 0; width: 100%; }
+.form button { min-height: 3.2rem; background: #f3c4d3; color: #1c2a1e; font-weight: 700; }
+.form button:hover { background: #fff; }
+.form p { min-height: 1.6em; font-size: 1rem; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.6rem clamp(1.1rem, 4vw, 3.5rem); }
+
+@media (max-width: 52rem) {
+  .logo span, .top nav a:not(.call) { display: none; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .intro { order: 0; margin: 0; padding: 1.4rem 1.1rem 1.7rem; }
+  .plan { position: static; order: 1; width: 100%; height: 19rem; }
+  .seasons { position: static; order: 2; display: block; }
+  .seasonButtons { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .seasonButtons button { min-height: 3.4rem; padding: 0; font-size: 1.05rem; }
+  .seasonJobs { min-height: 8rem; align-items: flex-start; flex-direction: column; }
+  .work, .quote, .visit ol { grid-template-columns: 1fr; }
+  .work dl > div { grid-template-columns: 1fr; }
+}

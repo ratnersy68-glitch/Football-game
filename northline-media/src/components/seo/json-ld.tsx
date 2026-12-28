@@ -1,7 +1,8 @@
 import { formatPrice, servicePath, type Service } from "@/config/services";
-import { site, siteUrl } from "@/config/site";
+import { site } from "@/config/site";
+import { siteUrl } from "@/lib/env";
 
-function JsonLd({ data }: { data: Record<string, unknown> }) {
+export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
@@ -26,6 +27,7 @@ export function OrganizationJsonLd() {
             description: site.description,
             ...(site.contact.email ? { email: site.contact.email } : {}),
             ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
+            ...(Object.values(site.social).some(Boolean) ? { sameAs: Object.values(site.social).filter(Boolean) } : {}),
           },
           { "@type": "WebSite", name: site.name, url: siteUrl(), publisher: { "@id": organizationId() } },
         ],

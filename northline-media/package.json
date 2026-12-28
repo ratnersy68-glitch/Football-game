@@ -9,7 +9,10 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "launch-check": "node --experimental-strip-types --no-warnings scripts/launch-check.ts",
+    "capture-concepts": "node scripts/capture-concepts.mjs",
+    "e2e": "node scripts/e2e.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",

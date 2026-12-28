@@ -8,8 +8,9 @@ const groups = [
   {
     title: "Company",
     links: [
-      { label: "About", href: "/about" },
+      { label: "Examples", href: "/examples" },
       { label: "Pricing", href: "/pricing" },
+      { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: auditCta.label, href: auditCta.href },
     ],
@@ -23,6 +24,22 @@ const groups = [
   },
 ];
 
+const socialLabels = { facebook: "Facebook", instagram: "Instagram", linkedin: "LinkedIn", googleBusiness: "Google" } as const;
+
+/** Real details only: anything still null in the config is left out. */
+function Contact() {
+  const { email, phone } = site.contact;
+  const social = (Object.keys(socialLabels) as (keyof typeof socialLabels)[]).filter((key) => site.social[key]);
+  if (!email && !phone && social.length === 0) return null;
+  return (
+    <ul className="mt-5">
+      {email && <li><a href={`mailto:${email}`} className="inline-block py-1.5 underline underline-offset-4">{email}</a></li>}
+      {phone && <li><a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="inline-block py-1.5 underline underline-offset-4">{phone}</a></li>}
+      {social.map((key) => <li key={key}><a href={site.social[key]!} rel="noopener" className="inline-block py-1.5 text-muted hover:text-text">{socialLabels[key]}</a></li>)}
+    </ul>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-ink">
@@ -30,6 +47,7 @@ export function SiteFooter() {
         <div>
           <Logo variant="stacked" className="h-24" />
           <p className="mt-7 max-w-xs leading-relaxed text-muted">{site.description}</p>
+          <Contact />
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
           {groups.map((group) => (
@@ -46,7 +64,7 @@ export function SiteFooter() {
           ))}
         </nav>
       </div>
-      <div className="shell border-t border-line py-6 text-sm text-muted">
+      <div className="shell border-t border-line pt-6 pb-24 text-sm text-muted lg:pb-6">
         <p>© {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>

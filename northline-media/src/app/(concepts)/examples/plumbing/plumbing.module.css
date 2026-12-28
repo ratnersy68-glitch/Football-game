@@ -1,0 +1,69 @@
+@font-face { font-family: "Rethink Sans"; src: url("../../../../fonts/concepts/rethink-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+.site { --ink: #0f3440; --copper: #b8683a; color-scheme: light; background: #fff; color: var(--ink); font: 500 1.0625rem/1.55 "Rethink Sans", sans-serif; }
+.site h1, .site h2 { font-family: inherit; font-weight: 800; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+.site :focus-visible { outline: 4px solid #d3401f; outline-offset: 3px; }
+.hero { padding-bottom: clamp(2.5rem, 5vw, 4rem); background-color: #a9dcd9; background-image: linear-gradient(#c3e9e6 3px, transparent 3px), linear-gradient(90deg, #c3e9e6 3px, transparent 3px); background-size: 4.5rem 4.5rem; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.1rem, 5vw, 5rem); }
+.logo { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+.logo svg { width: 1.7rem; }
+.top nav { display: flex; gap: 1.8rem; }
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+.top nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.intro { padding: clamp(1rem, 2.5vw, 2rem) clamp(1.1rem, 5vw, 5rem) clamp(1.2rem, 2.5vw, 2rem); text-align: center; }
+.site .intro h1 { font-size: clamp(3rem, 9vw, 7.5rem); line-height: 0.92; letter-spacing: -0.055em; }
+.intro p { margin: 1.1rem auto 0; max-width: 36ch; font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+
+.picker { padding: 0 clamp(1.1rem, 5vw, 5rem); max-width: 84rem; margin: auto; }
+.fixtures { display: grid; grid-template-columns: repeat(4, 1fr); }
+.fixtures button { position: relative; display: grid; justify-items: center; gap: 0.5rem; padding-top: 0.6rem; font: inherit; font-weight: 800; font-size: 1.25rem; }
+.fixtures span { order: -1; padding: 0.45rem 1rem; border-radius: 99px; background: #fff; transition: background-color 0.2s, color 0.2s; }
+.fixtures button[aria-pressed="true"] span { background: var(--ink); color: #fff; }
+.fixtures svg { width: min(100%, 13rem); transition: transform 0.25s; transform-origin: bottom; }
+.fixtures button:hover svg, .fixtures button[aria-pressed="true"] svg { transform: scale(1.05); }
+/* One copper pipe joins the fixtures and runs into the advice panel. */
+.fixtures button::after { content: ""; width: 100%; height: 1rem; margin-top: -0.6rem; background: linear-gradient(#d98b5c 28%, var(--copper) 28% 76%, #8f4c26 76%); }
+.advice { display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: center; gap: 1rem clamp(1.5rem, 3vw, 3rem); padding: clamp(1.4rem, 2.5vw, 2.2rem); background: var(--ink); color: #fff; min-height: 10rem; }
+.site .advice h2 { font-size: 1.35rem; letter-spacing: -0.02em; }
+.advice p { margin-top: 0.5rem; }
+.advice a { display: inline-flex; align-items: center; justify-content: center; min-height: 3.6rem; padding: 0 1.6rem; border-radius: 99px; background: #ffcf3f; color: var(--ink); font-weight: 800; font-size: 1.2rem; white-space: nowrap; }
+.advice a:hover { background: #fff; }
+.advice :focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .fixtures button[aria-pressed="true"] .drop { animation: fall 1.4s ease-in infinite; }
+  .fixtures button[aria-pressed="true"] .wave { animation: slosh 1.6s ease-in-out infinite alternate; }
+  .fixtures button[aria-pressed="true"] .needle { animation: twitch 0.9s ease-in-out infinite alternate; transform-origin: 100px 94px; }
+}
+@keyframes fall { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(26px); opacity: 1; } 80%, 100% { transform: translateY(28px); opacity: 0; } }
+@keyframes slosh { from { transform: translateY(-3px); } to { transform: translateY(5px); } }
+@keyframes twitch { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+.prices { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(4rem, 9vw, 8rem) clamp(1.1rem, 5vw, 5rem); }
+.prices h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); }
+.prices p { padding: 1.4rem 0; font-size: 1.2rem; border-top: 0.4rem solid var(--copper); }
+.prices strong { display: block; font-size: 2.4rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+.planned { padding: clamp(3.5rem, 7vw, 6rem) clamp(1.1rem, 5vw, 5rem); background: #ffcf3f; }
+.planned h2, .book h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); }
+.planned > p { margin-top: 0.8rem; font-size: 1.25rem; }
+.planned ul { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+.planned li { padding: 0.75rem 1.3rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; font-size: 1.15rem; }
+.book { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 8vw, 7rem) clamp(1.1rem, 5vw, 5rem); background: #dff3f1; }
+.book p { margin-top: 1rem; font-size: 1.2rem; max-width: 28ch; }
+.form { display: grid; }
+.form label { font-weight: 800; margin-bottom: 0.35rem; }
+.form input, .form select { width: 100%; min-height: 3.4rem; margin-bottom: 1.1rem; padding: 0 1.1rem; border: 3px solid var(--ink); border-radius: 0.9rem; background: #fff; color: var(--ink); }
+.form button { min-height: 3.6rem; border-radius: 99px; background: #0f3440; color: #fff; font-weight: 800; font-size: 1.15rem; }
+.form button:hover { background: #1b5264; }
+.form p { min-height: 1.6em; font-size: 1.05rem; max-width: none; }
+.foot { padding: 1.4rem clamp(1.1rem, 5vw, 5rem); background: var(--ink); color: #fff; }
+
+@media (max-width: 52rem) {
+  .top nav a:not(:last-child) { display: none; }
+  .intro { text-align: left; }
+  .intro p { margin-left: 0; }
+  .fixtures { grid-template-columns: 1fr 1fr; row-gap: 0.4rem; }
+  .fixtures button { font-size: 1.05rem; }
+  .fixtures svg { width: 7.4rem; }
+  .advice { grid-template-columns: 1fr; }
+  .prices, .book { grid-template-columns: 1fr; }
+}
