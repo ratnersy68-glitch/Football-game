@@ -95,8 +95,8 @@ export function describeLead(lead: Lead, submittedAt?: Date): string {
     `Website: ${lead.website ? (normalizeUrl(lead.website) ?? lead.website) : "Not given"}`,
   ];
   if (submittedAt) {
-    const when = new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeStyle: "short", timeZone: site.timeZone }).format(submittedAt);
-    lines.push(`Submitted: ${when} (${site.timeZone})`);
+    const when = new Intl.DateTimeFormat("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short", timeZone: site.timeZone }).format(submittedAt);
+    lines.push(`Submitted: ${when}`);
   }
   if (lead.type === "audit" && lead.services.length > 0) lines.push(`Was looking at: ${lead.services.map(serviceName).join(", ")}`);
   if (lead.type === "contact") lines.push("", "Additional information:", lead.message);

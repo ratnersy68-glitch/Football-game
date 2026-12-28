@@ -40,8 +40,8 @@ export const site = {
     serviceArea: null as string | null,
   },
 
-  /** Used for the date and time in form emails, for example "America/New_York". */
-  timeZone: "UTC",
+  /** Used for the date and time in form emails, for example "America/Chicago". */
+  timeZone: "America/New_York",
 
   /** Full profile addresses, for example "https://www.facebook.com/yourpage". */
   social: {

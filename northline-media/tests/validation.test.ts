@@ -28,3 +28,8 @@ describe("parseLead", () => {
 });
 
 it("describes a lead without a website", () => expect(describeLead({ ...good, website: "", services: ["local-seo"] })).toContain("Website: Not given\nWas looking at: Local SEO"));
+
+it("shows submission times in Eastern time, summer and winter", () => {
+  expect(describeLead(good, new Date("2026-12-28T19:05:00Z"))).toMatch(/Submitted: Monday, December 28, 2026 at 2:05\sPM EST/);
+  expect(describeLead(good, new Date("2026-07-01T19:05:00Z"))).toMatch(/Submitted: Wednesday, July 1, 2026 at 3:05\sPM EDT/);
+});

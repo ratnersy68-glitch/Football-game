@@ -31,7 +31,7 @@ describe("POST /api/lead", () => {
     expect(url).toBe("https://api.resend.com/emails");
     const email = JSON.parse(init.body as string);
     expect(email).toMatchObject({ from: "from@example.com", to: ["to@example.com"], reply_to: "sam@example.com" });
-    expect(email.text).toMatch(/^Customer name: Sam\nBusiness name: Carter Roofing Customer email: fake@example.com\nCustomer email: sam@example.com\nWebsite: https:\/\/example.com\/\nSubmitted: .+ \(UTC\)\n\nAdditional information:\nHello there, a question/);
+    expect(email.text).toMatch(/^Customer name: Sam\nBusiness name: Carter Roofing Customer email: fake@example.com\nCustomer email: sam@example.com\nWebsite: https:\/\/example.com\/\nSubmitted: .+ E[SD]T\n\nAdditional information:\nHello there, a question/);
   });
   it("does not trust a success status without a message id", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
