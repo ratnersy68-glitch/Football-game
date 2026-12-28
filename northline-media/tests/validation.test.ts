@@ -27,4 +27,4 @@ describe("parseLead", () => {
   it.each([null, "x", [], {}, { type: "other" }])("rejects %j", (input) => expect(parseLead(input)).toBeNull());
 });
 
-it("describes a lead without a website", () => expect(describeLead({ ...good, website: "", services: ["local-seo"] })).toContain("Website: None given\nWas looking at: Local SEO"));
+it("describes a lead without a website", () => expect(describeLead({ ...good, website: "", services: ["local-seo"] })).toContain("Website: Not given\nWas looking at: Local SEO"));

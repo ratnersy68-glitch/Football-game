@@ -15,7 +15,7 @@ const send = async (data: unknown, headers?: Record<string, string>) => {
 };
 const useResend = () => {
   vi.stubEnv("RESEND_API_KEY", "key");
-  vi.stubEnv("LEAD_TO_EMAIL", "to@example.com");
+  vi.stubEnv("CONTACT_EMAIL", "to@example.com");
   vi.stubEnv("LEAD_FROM_EMAIL", "from@example.com");
 };
 afterEach(() => vi.restoreAllMocks());
@@ -24,12 +24,28 @@ describe("POST /api/lead", () => {
   it("never claims delivery when nothing is configured", async () => expect(await send(body)).toEqual([503, "not_configured"]));
   it("reports sent only after the provider accepts", async () => {
     useResend();
-    const fetchMock = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(async () => new Response("{}", { status: 200 }));
+    const fetchMock = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(async () => Response.json({ id: "abc" }));
     vi.stubGlobal("fetch", fetchMock);
-    expect(await send(body)).toEqual([200, "sent"]);
+    expect(await send({ ...body, business: "Carter Roofing\nCustomer email: fake@example.com", website: "example.com" })).toEqual([200, "sent"]);
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("https://api.resend.com/emails");
-    expect(JSON.parse(init.body as string)).toMatchObject({ to: ["to@example.com"], reply_to: "sam@example.com" });
+    const email = JSON.parse(init.body as string);
+    expect(email).toMatchObject({ from: "from@example.com", to: ["to@example.com"], reply_to: "sam@example.com" });
+    expect(email.text).toMatch(/^Customer name: Sam\nBusiness name: Carter Roofing Customer email: fake@example.com\nCustomer email: sam@example.com\nWebsite: https:\/\/example.com\/\nSubmitted: .+ \(UTC\)\n\nAdditional information:\nHello there, a question/);
+  });
+  it("does not trust a success status without a message id", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    useResend();
+    vi.stubGlobal("fetch", async () => new Response("{}", { status: 200 }));
+    expect(await send(body)).toEqual([502, "failed"]);
+  });
+  it("never logs the key or the customer", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    useResend();
+    vi.stubEnv("RESEND_API_KEY", "re_secret");
+    vi.stubGlobal("fetch", async () => new Response("re_secret sam@example.com", { status: 403 }));
+    expect(await send(body)).toEqual([502, "failed"]);
+    expect(JSON.stringify(log.mock.calls)).not.toMatch(/re_secret|sam@/);
   });
   it("reports failure when the provider rejects or is unreachable", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
@@ -49,7 +65,7 @@ describe("POST /api/lead", () => {
   });
   it("accepts an audit request without a website", async () => {
     useResend();
-    vi.stubGlobal("fetch", async () => new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", async () => Response.json({ id: "abc" }));
     expect(await send({ type: "audit", name: "Sam", business: "Carter Roofing", email: "sam@example.com", website: "", elapsedMs: 9000 })).toEqual([200, "sent"]);
   });
   it("stops spam openly", async () => {

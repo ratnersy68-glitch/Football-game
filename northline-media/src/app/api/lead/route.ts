@@ -19,7 +19,8 @@ export async function POST(request: Request) {
   const errors = validateLead(lead);
   if (Object.keys(errors).length > 0) return Response.json({ status: "invalid", errors }, { status: 400 });
 
-  if (isRateLimited(`lead:${clientIp(request)}`, 5, 10 * 60_000)) return reply(429, "rate_limited");
+  // Per visitor, then overall, so a flood can't use up the email allowance.
+  if (isRateLimited(`lead:${clientIp(request)}`, 5, 10 * 60_000) || isRateLimited("lead:all", 60, 60 * 60_000)) return reply(429, "rate_limited");
 
   const result = await deliverLead(lead);
   if (result === "sent") return reply(200, "sent");

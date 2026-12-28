@@ -49,7 +49,8 @@ The last two need Playwright, which is not a project dependency. Run `npm instal
 
 | Integration | Status | To turn on |
 | --- | --- | --- |
-| Form delivery | Built, tested only against simulated providers | Resend or webhook settings, below |
+| Form delivery (Resend) | Both forms tested; Resend accepted the emails using its test sender | `RESEND_API_KEY`, then `LEAD_FROM_EMAIL` on your own domain before launch |
+| Form delivery (webhook) | Built, tested only against simulated responses | `LEAD_WEBHOOK_URL` |
 | Live website audit | Built, tested only against simulated responses | `PAGESPEED_API_KEY` |
 | Analytics | Built, off | `NEXT_PUBLIC_ANALYTICS_ENDPOINT` |
 | AI receptionist (Vapi) | Simulation only, connection point ready | See "Connect Vapi" |
@@ -62,9 +63,12 @@ Both forms post to `src/app/api/lead/route.ts`. **Until you connect a destinatio
 
 **Option A: email with Resend**
 
-1. Create a Resend account, verify your sending domain and create an API key.
-2. Set `RESEND_API_KEY`, `LEAD_TO_EMAIL` and `LEAD_FROM_EMAIL`. All three are required.
-3. Restart the server and submit a test request. Replying to the email replies to the customer.
+1. Create a Resend account and an API key with sending access only.
+2. Set `RESEND_API_KEY` and `CONTACT_EMAIL`, the inbox that receives submissions. Without `CONTACT_EMAIL`, they go to `contact.email` in `site.ts`.
+3. Restart the server and submit a test through each form. Replying to the email replies to the customer.
+4. Before launch, verify your own domain in Resend and set `LEAD_FROM_EMAIL` to an address on it. Until then the site uses Resend's test sender, which only delivers to the email address of the Resend account itself. A Gmail address cannot be the sender.
+
+Visitors see a success message only when Resend returns a message ID, which means it accepted the email. Bounces after that appear in the Resend dashboard. Set `timeZone` in `site.ts` to choose the time zone used in the emails.
 
 **Option B: webhook (CRM, Zapier, Make)**
 
@@ -72,7 +76,7 @@ Set `LEAD_WEBHOOK_URL` to an https address. Each lead arrives as JSON. If you se
 
 For a different email provider, add a branch in `src/lib/deliver-lead.ts`.
 
-**Spam protection:** a hidden trap field, a minimum fill time, a same-origin check, a size limit and a limit of 5 requests per address every 10 minutes. The rate limit is held in memory per server instance. If spam becomes a problem, add a Vercel Firewall rate-limit rule for `/api/lead`, or a CAPTCHA.
+**Spam protection:** a hidden trap field, a minimum fill time, a same-origin check, a size limit and a limit of 5 requests per address every 10 minutes and 60 an hour overall. The limits are held in memory per server instance. If spam becomes a problem, add a Vercel Firewall rate-limit rule for `/api/lead`, or a CAPTCHA.
 
 ## Turn on live website audits
 

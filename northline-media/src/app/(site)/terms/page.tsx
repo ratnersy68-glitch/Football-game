@@ -9,6 +9,8 @@ export const metadata = pageMetadata({
   index: !site.legal.isDraft,
 });
 
+const contact = site.contact.email ?? "[contact email]";
+
 const sections: LegalSection[] = [
   { title: "About these terms", paragraphs: [`These terms cover your use of this website, operated by ${site.legal.entityName}, trading as ${site.name}. Paid work is governed by the written proposal or agreement you approve. If the two conflict, that agreement comes first.`] },
   { title: "Quotes and pricing", paragraphs: ["Prices on this website are starting prices. They are not a binding offer. Your final price depends on scope and usage and is set out in a written quote.", "Domain names, third-party software, advertising spend and phone usage may be billed separately. Your quote will say so."] },
@@ -20,6 +22,7 @@ const sections: LegalSection[] = [
   { title: "Ownership", paragraphs: ["[State when ownership of the finished website and content passes to the client, which tools or components remain ours or a third party's, and any portfolio rights.]"] },
   { title: "Liability", paragraphs: ["[Add limitation of liability, warranty and indemnity wording reviewed by a lawyer for your jurisdiction.]"] },
   { title: "Governing law", paragraphs: [`These terms are governed by the laws of ${site.legal.governingLaw}. Effective date: [date].`] },
+  { title: "Contact", paragraphs: [`Questions about these terms can be sent to ${contact}.`] },
 ];
 
 export default function TermsPage() {

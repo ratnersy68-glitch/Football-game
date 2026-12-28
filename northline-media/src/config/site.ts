@@ -34,10 +34,14 @@ export const site = {
   },
 
   contact: {
-    email: null as string | null,
+    /** Shown on the site. Form submissions also go here unless CONTACT_EMAIL is set. */
+    email: "northlinemedianova@gmail.com" as string | null,
     phone: null as string | null,
     serviceArea: null as string | null,
   },
+
+  /** Used for the date and time in form emails, for example "America/New_York". */
+  timeZone: "UTC",
 
   /** Full profile addresses, for example "https://www.facebook.com/yourpage". */
   social: {

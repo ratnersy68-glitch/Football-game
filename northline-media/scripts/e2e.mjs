@@ -1,6 +1,5 @@
 /**
- * Browser checks for the running site. Start it first with no .env.local
- * (npm run build && npm start), then: npm run e2e
+ * Browser checks for the running site. Start it first (npm run build && npm start), then: npm run e2e
  * Needs Playwright, which is not a project dependency. See the README.
  */
 import { createRequire } from "node:module";
@@ -157,6 +156,8 @@ const flows = {
   },
   async "audit form"() {
     const page = await open("/free-audit?service=local-seo");
+    // Always answered here, so these checks can never send a real email.
+    await page.route("**/api/lead", (route) => route.fulfill({ status: 503, json: { status: "not_configured" } }));
     const submit = page.getByRole("main").getByRole("button", { name: "Get My Free Audit" });
     check("remembers the service", await page.getByText("You were looking at Local SEO").isVisible());
     await submit.click();
@@ -172,6 +173,23 @@ const flows = {
     await submit.click();
     check("loading state", await page.getByRole("button", { name: "Sending" }).isDisabled());
     check("confirmation after delivery", await page.getByText("We've got your message").waitFor().then(() => true));
+  },
+  async "contact form"() {
+    const page = await open("/contact");
+    let posted = null;
+    await page.route("**/api/lead", (route) => { posted = route.request().postDataJSON(); return route.fulfill({ status: 502, json: { status: "failed" } }); });
+    await page.getByLabel("Full name").fill("Sam Carter");
+    await page.getByLabel("Business name").fill("Carter Roofing");
+    await page.getByLabel("Email", { exact: true }).fill("sam@example.com");
+    await page.getByLabel("Website").fill("not a site");
+    await page.getByLabel("Message").fill("Do you work with roofers?");
+    await page.getByRole("button", { name: "Send message" }).click();
+    check("contact form checks the website", posted === null && (await focused(page, "(element) => element.id")) === "contact-website");
+    await page.getByLabel("Website").fill("example.com");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await page.getByText("Your request was not sent").waitFor();
+    check("failed delivery is not shown as success", posted.business === "Carter Roofing" && posted.website === "example.com" && (await page.getByText("We've got your message").count()) === 0);
+    check("contact email shown", (await page.locator('a[href^="mailto:"]').count()) >= 2);
   },
   async "concept sites"() {
     const page = await open("/examples/landscaping");
